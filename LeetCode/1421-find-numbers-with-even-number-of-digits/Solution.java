@@ -1,22 +1,32 @@
 class Solution {
+
     public int findNumbers(int[] nums) {
-        int count = 0;
-        for (int i = 0; i < nums.length; i++) {
-            int num = nums[i];
-                int digitCount = 0;
-            while (num > 0) {
-                int digit = num % 10;
-                    digitCount++;
-                num = num / 10;
+        return solve(nums, 0);
+    }
 
+    public int solve(int[] nums, int i) {
 
-            }
-
-                if(digitCount % 2 ==0){
-                    count++;
-                }
+        if (i == nums.length) {
+            return 0;
         }
-        return count;
 
+        int digits = countDigits(nums[i]);
+
+        int count = 0;
+
+        if (digits % 2 == 0) {
+            count = 1;
+        }
+
+        return count + solve(nums, i + 1);
+    }
+
+    public int countDigits(int num) {
+
+        if (num == 0) {
+            return 0;
+        }
+
+        return 1 + countDigits(num / 10);
     }
 }
