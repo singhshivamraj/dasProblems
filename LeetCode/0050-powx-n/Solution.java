@@ -4,24 +4,27 @@ class Solution {
         long power = n;
 
         if (power < 0) {
-            return 1.0 / calculate(x, -power);
+            power = -power;
         }
 
-        return calculate(x, power);
-    }
-
-    public double calculate(double x, long n) {
-
-        if (n == 0) {
+        if (power == 0) {
             return 1.0;
         }
 
-        double half = calculate(x, n / 2);
+        double half = myPow(x, (int) (power / 2));
 
-        if (n % 2 == 0) {
-            return half * half;
+        double result;
+
+        if (power % 2 == 0) {
+            result = half * half;
         } else {
-            return half * half * x;
+            result = half * half * x;
         }
+
+        if (n < 0) {
+            return 1.0 / result;
+        }
+
+        return result;
     }
 }
