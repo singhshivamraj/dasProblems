@@ -1,6 +1,3 @@
-
-import java.util.*;
-
 class Solution {
     public int[] findEvenNumbers(int[] digits) {
         HashSet<Integer> result = new HashSet<>();
